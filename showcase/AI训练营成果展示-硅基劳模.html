@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硅基劳模小盖的A股生存日记 · 成果展示</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --ink: #1a2233; --muted: #6b7280;
+    --accent: #2563eb; --accent-soft: #dbeafe;
+    --up: #d93025; --down: #1a9e5c;
+    --border: #e5e7eb; --chip: #eef2ff;
+    --font-title: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+
+  .page { max-width: 980px; margin: 0 auto 26px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 36px 44px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .page-num { font-size: 12px; color: var(--muted); text-align: right; margin-bottom: 18px; letter-spacing: 1px; }
+  h1 { font-family: var(--font-title); font-size: 34px; letter-spacing: 1px; }
+  h2 { font-family: var(--font-title); font-size: 22px; color: var(--ink); border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  small { color: var(--muted); }
+  em { font-style: normal; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+
+  /* 封面 */
+  .cover { text-align: center; padding: 70px 44px; background: linear-gradient(160deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%); color: #fff; border: none; }
+  .cover .kicker { font-size: 14px; letter-spacing: 6px; opacity: .85; margin-bottom: 18px; }
+  .cover h1 { font-size: 40px; color: #fff; margin-bottom: 10px; }
+  .cover .sub { font-size: 17px; opacity: .92; margin-bottom: 8px; }
+  .cover .meta { margin-top: 34px; font-size: 13.5px; opacity: .85; line-height: 2; }
+  .cover .url { display: inline-block; margin-top: 18px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); padding: 8px 22px; border-radius: 999px; font-size: 14px; letter-spacing: .5px; }
+
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .page { padding: 26px 20px; } }
+
+  .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fafbff; }
+  .kpi .v { font-size: 26px; font-weight: 700; font-family: var(--font-title); }
+  .kpi .k { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .kpi .s { font-size: 12px; margin-top: 6px; }
+  .pos { color: var(--up); } .neg { color: var(--down); }
+
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { margin-top: 0; color: var(--accent); }
+  .card p, .card li { font-size: 13.8px; }
+
+  .chip { display: inline-block; background: var(--chip); color: #3730a3; border-radius: 999px; padding: 2px 12px; font-size: 12.5px; margin: 0 6px 6px 0; }
+  .tag-gold { background: #fef3c7; color: #92400e; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .tag-green { background: #d1fae5; color: #065f46; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  th { background: #f0f4ff; text-align: left; padding: 9px 10px; font-weight: 600; border-bottom: 2px solid var(--accent); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow .node { background: #eef4ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #1e3a8a; }
+  .flow .node.dark { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .flow .arr { color: #93c5fd; font-weight: 700; font-size: 15px; }
+
+  .timeline { border-left: 3px solid var(--accent); margin: 14px 0 14px 6px; padding-left: 20px; }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-item::before { content: ""; position: absolute; left: -27px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2.5px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+  .tl-item .d { font-weight: 700; font-size: 13px; color: var(--accent); }
+  .tl-item .t { font-size: 13.5px; }
+
+  .chart-wrap { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+  .chart-box { position: relative; width: 100%; height: 0; padding-top: 47.5%; }
+  .chart-box canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .chart-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; margin-top: 10px; }
+  .legend .li { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 22px; height: 4px; border-radius: 2px; }
+
+  .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 30px; }
+
+  .quote { background: #f8fafc; border-left: 4px solid #cbd5e1; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #334155; margin: 10px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ============ P1 封面 ============ -->
+<div class="page cover">
+  <div class="kicker">AI 新锐训练营 · 课题成果展示</div>
+  <h1>硅基劳模小盖的A股生存日记</h1>
+  <div class="sub">“硅基劳模”全链路智能投研与自动化交易 Agent</div>
+  <div class="sub" style="font-size:14.5px; opacity:.85;">A 股 + 基金双账户模拟盘 · 从盯盘到复盘的全自动投研闭环</div>
+  <div class="url">conniemaybe.github.io/financial-report</div>
+  <div class="meta">
+    汇报人：何璐蓓 · 企业及机构金融事业群 企业产品部<br>
+    运行区间：2026-06-08 ～ 至今（持续运行中） · 数据截至 2026-12-01
+  </div>
+</div>
+
+<!-- ============ P2 课题概览与进度 ============ -->
+<div class="page">
+  <div class="page-num">02 / 08</div>
+  <h2>课题概览：一句话与三角色</h2>
+  <p>打造一个 <em>全天候自动化模拟投资 Agent 系统</em>：集成盘中自动交易决策、双通道（飞书/微信）实时消息触达、自然语言交互调优与自动晨报/日报生成，并通过公开网站完整记录模拟盘交易生命周期。</p>
+  <div class="grid g3" style="margin-top:14px;">
+    <div class="card"><h3>🤖 AI 交易员</h3><p>盘中实时监控双账户持仓与风控水位，触发买卖决策并秒级推送预警，无情绪严格执行。</p></div>
+    <div class="card"><h3>📊 AI 分析师</h3><p>每日自动生成结构化晨报/日报，渲染至网站报告档案，净值大屏实时更新。</p></div>
+    <div class="card"><h3>🛠 AI 研发助手</h3><p>自然语言对话改策略参数、热更新前端页面，人机协同调优。</p></div>
+  </div>
+
+  <h2 style="margin-top:26px;">项目进度：从手工脚本到全自动闭环（近 6 个月）</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="d">2026.06</div><div class="t">系统起步：首份日报 6/8 上线，每日收盘后自动生成报告并推送，网站同步公开</div></div>
+    <div class="tl-item"><div class="d">2026.07</div><div class="t">账户升级：A/B 双策略组（共用 50 万池子）架构落定；净值曲线 7/8 创阶段峰值 +8.1%</div></div>
+    <div class="tl-item"><div class="d">2026.08</div><div class="t">基金账户上线：50 万基金模拟盘接入，黄金 ETF / 沪深300 ETF 等策略逐步落地</div></div>
+    <div class="tl-item"><div class="d">2026.09</div><div class="t">调度定型：晨报 08:30 + 盘中 4 检查 + 日报 15:15 全天 6 个自动化节点全部上线</div></div>
+    <div class="tl-item"><div class="d">2026.10</div><div class="t">监控加码：纳指通道监控上线（ETF 溢价 + 12 只联接基金申购状态，43 次执行）；GitHub Pages 部署链路加固</div></div>
+    <div class="tl-item"><div class="d">2026.11</div><div class="t">工程治理：数据一致性校验器（净值双口径、基准误改等 4 类事故根治）；策略执行 v13「机械硬执行」</div></div>
+  </div>
+  <div class="grid g4">
+    <div class="kpi"><div class="v">119</div><div class="k">连续运行交易日</div></div>
+    <div class="kpi"><div class="v">230</div><div class="k">累计生成报告（115晨+115日）</div></div>
+    <div class="kpi"><div class="v">6 节点/天</div><div class="k">自动化调度（08:30～15:15）</div></div>
+    <div class="kpi"><div class="v">128</div><div class="k">沉淀脚本模块</div></div>
+  </div>
+</div>
+
+<!-- ============ P3 功能·技术篇 ============ -->
+<div class="page">
+  <div class="page-num">03 / 08</div>
+  <h2>功能 · 技术篇：架构与关键机制</h2>
+  <div class="flow">
+    <span class="node">数据源接入</span><span class="arr">→</span>
+    <span class="node dark">WorkBuddy Agent 编排</span><span class="arr">→</span>
+    <span class="node">交易决策引擎</span><span class="arr">→</span>
+    <span class="node">双通道推送</span><span class="arr">→</span>
+    <span class="node">网站大屏 + 报告库</span>
+  </div>  <div class="two-col">
+    <div>
+      <h3>核心架构</h3>
+      <ul>
+        <li><b>数据层</b>：腾讯实时行情（场内价）+ 东财官方净值（场外）双源，数据真值唯一</li>
+        <li><b>决策层</b>：策略规则硬编码至脚本（尾盘买入/早盘卖出、止损铁律、止盈减仓、再平衡 F1/F2），LLM 负责推理归因而非拍板</li>
+        <li><b>调度层</b>：WorkBuddy 定时任务编排全天 6 节点，任务失败自动检查与重试</li>
+        <li><b>推送层</b>：飞书 Webhook 机器人 + Pushplus 微信，关键节点双通道触达</li>
+        <li><b>展示层</b>：GitHub Pages 公开网站，Chart.js 净值大屏 + 报告档案库</li>
+      </ul>
+    </div>
+    <div>
+      <h3>关键工程机制（踩坑后沉淀）</h3>
+      <ul>
+        <li><b>机械硬执行 v13</b>：策略触发条件满足即尾盘强制执行，杜绝「犹豫不执行」</li>
+        <li><b>数据一致性校验器</b>：独立于主链路交叉校验净值口径，根治「双口径双算」「基准误改」等 4 类反复事故</li>
+        <li><b>跨日期数值对齐</b>：校验器先做日期对齐再比容差，杜绝「昨日收盘 vs 今日实时」的假告警</li>
+        <li><b>三级兜底推送</b>：直连 → 代理 → API 通道，GitHub Pages 更新不依赖单一网络路径</li>
+        <li><b>异常闭环</b>：est_pct 空值崩溃链、任务启动漂移等 10+ 真实故障均已根治并留档</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">技术路线的核心决策：<b>机械性约束从 prompt 下沉到脚本硬编码</b>——LLM 输出永远只是建议，风控与执行规则由代码保证，可靠性不依赖模型发挥。</div>
+</div>
+
+<!-- ============ P4 功能·金融实战篇 ============ -->
+<div class="page">
+  <div class="page-num">04 / 08</div>
+  <h2>功能 · 金融实战篇：双账户与策略体系</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>💼 A股账户（¥50万）</h3>
+      <p>A/B 双策略组共用资金池：S1 价值锚定策略（尾盘硬执行）+ S2 科技龙头池（PE 分位筛选）。当前持仓 3 只：汇川技术、立讯精密、浪潮信息。</p>
+      <ul>
+        <li>累计 67 笔交易（买 27 / 卖 37），清仓止损/止盈全程留痕</li>
+        <li>止损铁律 9 次、止盈减仓 4 次、系统性风险减仓 5 次均机械触发</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🪙 基金账户（¥50万）</h3>
+      <p>当前 5 只持仓：沪深300 ETF（17.0万）、华夏科创（4.0万）、黄金 ETF（1.8万）+ 两只中证500增强。57 笔交易，再平衡 F1/F2 定期触发。</p>
+      <ul>
+        <li>ETF 盘中定价硬规则：T 日实时价 vs T-1 收盘价，场外基金标记「待收盘确认」</li>
+        <li>纳指通道监控：五只纳指 ETF 溢价 + 12 只 QDII 联接基金申购状态，已 43 次执行</li>
+      </ul>
+    </div>
+  </div>
+  <h3>代表性策略规则（部分）</h3>
+  <table>
+    <tr><th>类别</th><th>规则</th><th>执行方式</th><th>典型触发记录</th></tr>
+    <tr><td>风控</td><td>止损铁律（跌破成本 -8%）</td><td>盘中实时检查，触发即卖</td><td>9 次机械触发，无例外</td></tr>
+    <tr><td>风控</td><td>系统性风险减仓</td><td>大盘信号触发，提前降仓位</td><td>11 月两次提前规避回撤</td></tr>
+    <tr><td>交易</td><td>尾盘买入 / 早盘卖出</td><td>S1 尾盘硬执行 v13</td><td>全部买入集中于 14:45 后</td></tr>
+    <tr><td>再平衡</td><td>rebalance_F1 金额恒定</td><td>按金额尾盘执行</td><td>11/30 ¥9,642 沪深300 加仓</td></tr>
+    <tr><td>择时</td><td>纳指溢价监控</td><td>每日 14:10 检查，溢价&lt;5% 或解限才提醒</td><td>43 次执行，纪律性跳过 4 次追高</td></tr>
+  </table>
+</div>
+
+<!-- ============ P5 效果·数据 ============ -->
+<div class="page">
+  <div class="page-num">05 / 08</div>
+  <h2>效果：真实运行数据（2026-06-08 ~ 11-30，119 个交易日）</h2>
+  <div class="grid g4" style="margin-bottom:16px;">
+    <div class="kpi"><div class="v pos">+1.52%</div><div class="k">合并总收益（100万本金）</div><div class="s">期末 ¥1,015,161</div></div>
+    <div class="kpi"><div class="v neg">-12.20%</div><div class="k">同期沪深300 ETF</div><div class="s">基准 ¥878,003</div></div>
+    <div class="kpi"><div class="v">+1.43%</div><div class="k">同期纳指 ETF</div><div class="s">基准 ¥1,014,295</div></div>
+    <div class="kpi"><div class="v pos">+13.7pct</div><div class="k">相对沪深300 超额</div><div class="s">合并最大回撤 -8.57%（vs 沪深300 -22.21%）</div></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-box"><canvas id="navChart"></canvas></div>
+    <div class="legend">
+      <span class="li"><span class="swatch" style="background:#2563eb;"></span>合并净值（A股+基金）</span>
+      <span class="li"><span class="swatch" style="background:#f59e0b;"></span>沪深300 ETF 基准</span>
+      <span class="li"><span class="swatch" style="background:#a78bfa;"></span>纳指 ETF 基准</span>
+      <span class="li"><span class="swatch" style="background:#94a3b8;"></span>本金 100 万参考线</span>
+    </div>
+    <div class="chart-note">注：假设 6/8 起各 100 万全仓买入对应 ETF 并持有至今的对照口径；数据与线上网站大屏一致（数据更新 2026-12-01 13:30）。</div>
+  </div>
+  <div class="grid g2" style="margin-top:14px;">
+    <div class="card"><h3>双账户分解（12/01 盘中）</h3>
+      <table>
+        <tr><th>账户</th><th class="num">净值</th><th class="num">累计收益</th></tr>
+        <tr><td>A股账户</td><td class="num">¥537,576.50</td><td class="num pos">+7.52%</td></tr>
+        <tr><td>基金账户</td><td class="num">¥475,818.55</td><td class="num neg">-4.84%</td></tr>
+        <tr><td><b>合并</b></td><td class="num"><b>¥1,013,395</b></td><td class="num pos"><b>+1.34%</b></td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>稳定性成果</h3>
+      <ul>
+        <li>网站连续可访问，净值曲线 119 点无断更</li>
+        <li>115 个交易日晨报+日报 100% 产出（230 份报告）</li>
+        <li>盘中 4 次检查节点 + 尾盘执行全年无漏触发</li>
+        <li>4 类历史数据事故（双口径/基准误改/空值崩溃/净值跳升）全部根治并沉淀防御</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ P6 金融实战成果 ============ -->
+<div class="page">
+  <div class="page-num">06 / 08</div>
+  <h2>金融实战成果：策略纪律与风险规避</h2>
+  <div class="two-col">
+    <div>
+      <h3>纪律性价值（最核心成果）</h3>
+      <ul>
+        <li><b>止损无例外</b>：9 次止损铁律全部机械触发执行，杜绝人工「再等等」心态。11 月浪潮信息 +25.85% 的盈利持仓正是 8 月止损腾挪后的仓位</li>
+        <li><b>追高有纪律</b>：纳指 ETF 通道因溢价 11%+ 高悬，系统连续 43 次监控、4 次跳过执行——黄金 ETF 买入计划同样因价格上涨跳过 4 次，避免情绪化追高</li>
+        <li><b>系统性风险响应</b>：11 月两轮大盘调整，减仓信号均提前触发，合并净值最大回撤 -8.57%，同期沪深300 最大回撤 -22.21%——回撤控制优势显著</li>
+        <li><b>交易留痕完整</b>：67+57 笔交易全部带策略标签、触发理由、成本费用明细，可全程回溯审计</li>
+      </ul>
+    </div>
+    <div>
+      <h3>当前持仓明细（12/01）</h3>
+      <table>
+        <tr><th>标的</th><th class="num">市值</th><th class="num">总盈亏</th></tr>
+        <tr><td>沪深300 ETF (510300)</td><td class="num">¥170,437</td><td class="num neg">-5.89%</td></tr>
+        <tr><td>汇川技术</td><td class="num">¥22,264</td><td class="num neg">-1.31%</td></tr>
+        <tr><td>立讯精密</td><td class="num">¥25,070</td><td class="num pos">+7.66%</td></tr>
+        <tr><td>浪潮信息</td><td class="num">¥24,465</td><td class="num pos">+25.85%</td></tr>
+        <tr><td>华夏科创 (007349)</td><td class="num">¥40,372</td><td class="num pos">+0.93%</td></tr>
+        <tr><td>黄金 ETF (518880)</td><td class="num">¥17,753</td><td class="num neg">-12.59%</td></tr>
+      </table>
+      <p><small>另持两只中证500增强合计约 ¥0.5万；现金 A股 ¥46.6万 / 基金 ¥24.3万。</small></p>
+    </div>
+  </div>
+  <div class="quote">实战结论：超额收益（+13.7pct vs 沪深300）并非来自预测多准，而是来自<b>「少亏 + 不追高 + 机械执行」</b>——这正是 Agent 相对人工交易的结构性优势。</div>
+</div>
+
+<!-- ============ P7 后续优化迭代 ============ -->
+<div class="page">
+  <div class="page-num">07 / 08</div>
+  <h2>后续优化与迭代思考</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>① 周度复盘模块（Q4 核心，12月落地）</h3>
+      <ul>
+        <li>每周五自动生成含策略评价与反思的周报（超额收益/胜率/盈亏比口径统一）</li>
+        <li>基于周报审视「未按预期发展的分支策略」，产出下周因子调整建议并落地验证</li>
+        <li>目标：连续 4 周无遗漏产出，形成「执行→反思→进化」闭环</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>② 稳定性与测试覆盖</h3>
+      <ul>
+        <li>补齐核心场景（网站访问/净值渲染/盘中触发/推送）与异常场景（数据源中断/推送失败/模型异常）测试并留存记录</li>
+        <li>已识别异常全部归档处理结论，形成可维护的工程资产</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>③ 策略体系进化</h3>
+      <ul>
+        <li>纳指通道等待溢价回归 +5% 阈值内（当前 +16.94%），恢复后自动提醒接入建仓</li>
+        <li>板块预筛逻辑优化：策略未触发时自动产出根因分析，而非静默跳过</li>
+        <li>黄金/科创 ETF 策略参数随周报复盘迭代</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>④ 架构演进方向</h3>
+      <ul>
+        <li>持续推进「约束下沉」：更多风控规则从 prompt 迁入硬编码层</li>
+        <li>校验器体系扩展：覆盖推送触达率、报告生成时延等工程指标</li>
+        <li>探索策略胜率环比提升的量化归因，反哺策略调整</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top:4px;">迭代主线一句话：<b>让系统从「记录交易」进化到「评价并改进交易」</b>——周报反思模块是关键一跳，完成后人机分工将收敛为「AI 全天候执行 + 人只做高阶投研判断」。</div>
+</div>
+
+<!-- ============ P8 总结 ============ -->
+<div class="page">
+  <div class="page-num">08 / 08</div>
+  <h2>总结：AI 复合型人才课题的价值验证</h2>
+  <p>对照个人发展计划的核心目标——<em>实践产出完整度</em>（完整 Demo、实际部署、易于维护、测试覆盖），本课题当前状态：</p>
+  <table>
+    <tr><th>考察维度</th><th>现状</th><th>达成度</th></tr>
+    <tr><td>完整演示 Demo</td><td>公开网站 119 个交易日净值大屏 + 230 份报告档案，双通道实时推送</td><td>✅ 已达成</td></tr>
+    <tr><td>实际部署条件</td><td>GitHub Pages 线上运行 + 本地全天 6 节点自动化调度</td><td>✅ 已达成</td></tr>
+    <tr><td>易于更新维护</td><td>128 个脚本模块化沉淀，4 类故障根治 + 防御机制留档</td><td>✅ 已达成</td></tr>
+    <tr><td>核心/异常场景测试</td><td>异常场景处理结论已归档，系统性测试记录 2027-01 前补齐</td><td>🟡 进行中</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:16px;">
+    <div class="kpi"><div class="v">5 个月</div><div class="k">从 0 到全自动闭环</div></div>
+    <div class="kpi"><div class="v pos">+13.7pct</div><div class="k">跑赢沪深300 超额</div></div>
+    <div class="kpi"><div class="v">0 次</div><div class="k">风控规则被情绪突破</div></div>
+  </div>
+  <p style="margin-top:16px;">课题验证了「AI 复合型人才」路径的可行性：<b>懂业务的金融产品经理 + 会驾驭 Agent 的编排能力</b>，不写传统代码也能交付一个持续运行、数据准确、可进化的自动化交易系统——把人从执行者解放为投研主理人。</p>
+  <p><small>🔗 线上 Demo：https://conniemaybe.github.io/financial-report/（含净值大屏、双持仓明细、全部 230 份晨报/日报）</small></p>
+</div>
+
+<div class="footer">硅基劳模小盖的A股生存日记 · AI新锐训练营课题成果展示 · 2026-12</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const NAV = {"l":["6/8","6/9","6/10","6/11","6/12","6/15","6/16","6/17","6/18","6/22","6/23","6/24","6/25","6/26","6/29","6/30","7/1","7/2","7/3","7/6","7/7","7/8","7/9","7/10","7/13","7/14","7/15","7/16","7/17","7/20","7/21","7/22","7/23","7/24","7/27","7/28","7/29","7/30","7/31","8/3","8/4","8/5","8/6","8/7","8/10","8/11","8/12","8/13","8/14","8/17","8/18","8/19","8/20","8/21","8/24","8/25","8/26","8/27","8/28","8/31","9/1","9/2","9/3","9/4","9/7","9/8","9/9","9/10","9/11","9/14","9/15","9/16","9/17","9/18","9/21","9/22","9/23","9/24","9/28","9/29","9/30","10/8","10/9","10/12","10/13","10/14","10/15","10/16","10/19","10/20","10/21","10/22","10/23","10/26","10/27","10/28","10/29","10/30","11/2","11/3","11/4","11/5","11/6","11/9","11/10","11/11","11/12","11/13","11/16","11/17","11/18","11/19","11/20","11/23","11/24","11/25","11/26","11/27","11/30"],"m":[1000000,998916,997320,999950,1008186,1006391,1009576,1025012,1042276,1027627,1044128,1059680,1037922,1062052,1077843,1071846,1049442,1043667,1052730,1052909,1059419,1081494,1077307,1066631,1069342,1066100,1061077,1047963,1050600,1058253,1060094,1058969,1054847,1056737,1050437,1048951,1046165,1048356,1044414,1046603,1053006,1054855,1057038,1057040,1037476,1035644,1059427,1058516,1058103,1061782,1063286,1053356,1052828,1059063,1056370,1056894,1058778,1062355,1065767,1061155,1054732,1046239,1047718,1044289,1045269,1040949,1040300,1038507,1031201,1029835,1028273,1029546,1028931,1032234,1035149,1034614,1033927,1029789,1020541,1020672,1021530,1018741,1019890,1019549,1020133,1016229,1011703,1012877,1013945,1012767,1012646,1009516,1012699,1013473,1009791,1011561,1010595,1005690,1004259,1006605,1018476,1023862,1018091,1019988,1020797,1022059,1015249,1012909,1004499,1003400,1003696,1000396,994812,995279,996989,990754,988812,1006423,1015161],"c":[995393,1013663,1004843,1003772,1009883,1009820,1031303,1041383,1046843,1069313,1038023,1043273,1060283,1030673,1041593,1054193,1049783,1018703,1024163,1024373,1013663,1007783,1032563,1014293,996443,1015973,1016183,998333,963893,976703,1005473,1000853,1005473,987413,998333,971873,978173,967253,977333,965993,976913,990143,989093,997913,999803,993503,997703,994133,992810,1008413,1006103,977543,977333,983003,972503,970403,976703,985103,983003,983003,983003,970403,970403,970403,972503,970403,974603,970403,962003,956123,949403,955703,951503,962003,968303,968303,964103,947303,928403,928403,930503,922103,921053,915803,911603,901103,890603,890603,890603,886403,878003,863303,878003,877793,865403,871703,863303,854903,857003,859103,875903,881153,865403,867503,867503,871703,863303,857003,850703,848603,852803,852803,844403,844403,846503,833903,831803,873803,878003],"n":[992698,1033075,1006313,1000210,1015234,1060306,1070635,1070165,1064062,1056550,1020868,1026971,1036831,1013356,1022746,1034953,1037300,1013356,1017581,1019459,1018520,1005374,1017112,1020868,1018051,1018990,1027441,1017581,989411,984247,1000210,1000210,1000679,988003,994576,971101,973918,958424,991759,998801,1029319,1064531,1051855,1065940,1061714,1040117,1045282,1045282,1063123,1067818,1029319,1033075,1051855,1030727,1018990,1028380,1033075,1047160,1047160,1042465,1047160,1028380,1033075,1042465,1051855,1047160,1047160,1042465,1033075,1033544,1033075,1042465,1042465,1065940,1070635,1089415,1094110,1122749,1080025,1089415,1103500,1112890,1126975,1126975,1117585,1089884,1089415,1108195,1103500,1094110,1084720,1061245,1051855,1049977,1056550,1084720,1075330,1051855,1051855,1033075,1051855,1046690,1014295,1005844,1037770,1047160,1042465,1047160,1028380,1018990,1018990,1023685,972040,962650,1000210,962650,972040,990820,1014295]};
+
+// 修正：P2 时间线里写 8 月「7/8 创阶段峰值 +8.1%」有笔误风险，实际 7/8 峰值 1081494 = +8.15%，一致。
+window.addEventListener('DOMContentLoaded', function () {
+  const ctx = document.getElementById('navChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: NAV.l,
+      datasets: [
+        { label: '合并净值（A股+基金）', data: NAV.m, borderColor: '#2563eb', backgroundColor: 'transparent', fill: false, tension: 0.25, pointRadius: 0, pointHoverRadius: 5, borderWidth: 2.5 },
+        { label: '沪深300 ETF 基准', data: NAV.c, borderColor: '#f59e0b', borderDash: [6, 4], fill: false, tension: 0.25, pointRadius: 0, pointHoverRadius: 4, borderWidth: 1.8 },
+        { label: '纳指 ETF 基准', data: NAV.n, borderColor: '#a78bfa', borderDash: [6, 4], fill: false, tension: 0.25, pointRadius: 0, pointHoverRadius: 4, borderWidth: 1.8 },
+        { label: '本金 100 万', data: NAV.l.map(() => 1000000), borderColor: '#94a3b8', borderDash: [2, 3], pointRadius: 0, pointHoverRadius: 0, borderWidth: 1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      aspectRatio: 2.1,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (c) { return c.dataset.label + ': ¥' + c.parsed.y.toLocaleString(); }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: '#eef2f7' }, ticks: { color: '#6b7280', font: { size: 10 }, autoSkip: true, maxRotation: 0, maxTicksLimit: 12 } },
+        y: { grid: { color: '#eef2f7' }, ticks: { color: '#6b7280', font: { size: 10 }, callback: v => (v / 10000).toFixed(0) + '万' } }
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
