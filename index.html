@@ -2642,6 +2642,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-01，由 inject_intraday_to_site.py v6 生成）===
@@ -2649,7 +2652,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-01",
-  "now": "11:13",
+  "now": "13:34",
   "slots": [
     {
       "time_slot": "10:00",
@@ -2724,7 +2727,7 @@ const INTRADAY_DATA = {
     {
       "time_slot": "13:30",
       "trades": [],
-      "checked": false,
+      "checked": true,
       "pending_states": [
         {
           "code": "688535",
@@ -2732,8 +2735,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S1 主线 confirmed：半导体（当日 7.62% / 5日 15.78%） | 中军标的 量比 1.29 ≥ 1.0 | 现价 94.02 在区间 [92.14-95.9] | 建仓窗口：尾盘 14:45±5min（S1 时间优先纪律）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[13:30] 现价99.5高于买入区间上沿95.9，差3.8%，未触发（等回调）"
         },
         {
           "code": "688371",
@@ -2741,8 +2744,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S1 主线 confirmed：电子化学品Ⅱ（当日 7.13% / 5日 14.2%） | 中军标的 量比 1.63 ≥ 1.0 | 现价 21.75 在区间 [21.32-22.18] | 建仓窗口：尾盘 14:45±5min（S1 时间优先纪律）",
           "shares_plan": 800,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[13:30] 现价21.13低于买入区间下沿21.32，差0.9%，未触发（等回落）"
         }
       ]
     },
