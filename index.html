@@ -2700,6 +2700,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-04，由 inject_intraday_to_site.py v6 生成）===
@@ -2707,12 +2710,32 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-04",
-  "now": "08:59",
+  "now": "10:13",
   "slots": [
     {
       "time_slot": "10:00",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-04",
+          "time": "10:10",
+          "action": "SELL",
+          "code": "000977",
+          "name": "浪潮信息",
+          "price": 51.59,
+          "shares": 500,
+          "amount": 25776.685550000002,
+          "stamp_tax": 12.8975,
+          "commission": 5.159,
+          "transfer_fee": 0.25795,
+          "reason": "止盈清仓：中等趋势档浮盈+20.8%触发+20%减仓线，减1/3=166股x51.59=8564<15000且<剩余50%触发防碎片化约束3合并清仓；强趋势不成立（主力5日净流入3.28亿<5亿且连续3日净流出、MA60下方12.4%非多头排列），弱趋势不成立（量比放量、价站上MA10）",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        }
+      ],
+      "checked": true,
       "pending_states": []
     },
     {
