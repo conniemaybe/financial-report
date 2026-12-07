@@ -2726,6 +2726,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-07，由 inject_intraday_to_site.py v6 生成）===
@@ -2733,7 +2736,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-07",
-  "now": "10:19",
+  "now": "11:08",
   "slots": [
     {
       "time_slot": "10:00",
@@ -2762,8 +2765,27 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "11:00",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-07",
+          "time": "11:05",
+          "action": "BUY",
+          "code": "000977",
+          "name": "浪潮信息",
+          "price": 48.8,
+          "shares": 400,
+          "amount": 19525.1952,
+          "commission": 5.0,
+          "transfer_fee": 0.1952,
+          "reason": "S2 入口1 科技龙头池 PE分位3.55%<30% 触发（2026-12-07 11:00 pending），现价48.80在区间[47.69,49.63]内，价格优先不等尾盘",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        }
+      ],
+      "checked": true,
       "pending_states": [
         {
           "code": "000977",
@@ -2771,8 +2793,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
           "shares_plan": 400,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "executed",
+          "reason": ""
         },
         {
           "code": "512480",
@@ -2780,8 +2802,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
           "shares_plan": 28000,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[11:00] 按金额执行的单（计划金额 ¥28,000，无价格区间），于尾盘窗口按现价0.82执行"
         }
       ]
     },
@@ -2796,8 +2818,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
           "shares_plan": 400,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "already_done",
+          "reason": "已于 11:00 成交"
         },
         {
           "code": "512480",
@@ -2821,8 +2843,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
           "shares_plan": 400,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "already_done",
+          "reason": "已于 11:00 成交"
         },
         {
           "code": "512480",
