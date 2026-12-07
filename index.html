@@ -2734,6 +2734,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-07，由 inject_intraday_to_site.py v6 生成）===
@@ -2741,7 +2744,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-07",
-  "now": "14:18",
+  "now": "14:55",
   "slots": [
     {
       "time_slot": "10:00",
@@ -2859,8 +2862,25 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "14:45",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-07",
+          "time": "14:50",
+          "action": "BUY",
+          "code": "512480",
+          "name": "半导体ETF",
+          "nav": 0.8,
+          "shares": 35000,
+          "amount": 28005.88,
+          "fee": 5.88,
+          "commission": 5.6,
+          "transfer_fee": 0.28,
+          "fund_type": "行业ETF",
+          "is_etf": true,
+          "reason": "rebalance_F2_signal 尾盘硬执行：按金额 ¥28,000 尾盘执行（现价0.8）（v13 机械执行）"
+        }
+      ],
+      "checked": true,
       "pending_states": [
         {
           "code": "000977",
@@ -2877,8 +2897,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
           "shares_plan": 28000,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "executed",
+          "reason": ""
         }
       ]
     }
