@@ -203,7 +203,7 @@ tr.placeholder-row td { border-bottom: 1px dashed #1e293b80; color: transparent;
 
   <!-- 今日盘中决策实录（由 inject_intraday_to_site.py 动态填充）-->
   <div class="section decision-section">
-    <h2>📍 今日盘中决策实录 <span id="intradayDateLabel" style="font-size:12px;color:#64748b;font-weight:400;">2026-12-07（周一）</span></h2>
+    <h2>📍 今日盘中决策实录 <span id="intradayDateLabel" style="font-size:12px;color:#64748b;font-weight:400;">2026-12-08（周二）</span></h2>
     <div style="font-size:12px;color:#64748b;margin:-4px 0 8px;">注：10:00 / 11:00 / 13:30 时段仅判定价格条件是否满足，实际买入统一在 14:45 尾盘窗口执行（尾盘买入铁律）。「满足触发条件」≠已成交，以 14:45 结果和成交推送为准。</div>
     <div class="market-banner pending" id="intradayBanner">📊 加载中...</div>
     <div class="decision-timeline" id="decisionLog">
@@ -2740,170 +2740,41 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
-// === 今日盘中决策实录数据（2026-12-07，由 inject_intraday_to_site.py v6 生成）===
+// === 今日盘中决策实录数据（2026-12-08，由 inject_intraday_to_site.py v6 生成）===
 // v6 (2026-08-11): 完全从 portfolio.trades + pending_strategies 派生，废弃 decision_runs 作为数据源
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
-  "date": "2026-12-07",
-  "now": "14:57",
+  "date": "2026-12-08",
+  "now": "10:00",
   "slots": [
     {
       "time_slot": "10:00",
       "trades": [],
-      "checked": true,
-      "pending_states": [
-        {
-          "code": "000977",
-          "name": "浪潮信息",
-          "action": "BUY",
-          "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
-          "shares_plan": 400,
-          "status": "checked",
-          "reason": "[10:00] 现价49.42在买入区间[47.6868,49.633199999999995]内，满足触发条件"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 28000,
-          "status": "checked",
-          "reason": "[10:00] 按金额执行的单（计划金额 ¥28,000，无价格区间），于尾盘窗口按现价0.83执行"
-        }
-      ]
+      "checked": false,
+      "pending_states": []
     },
     {
       "time_slot": "11:00",
-      "trades": [
-        {
-          "date": "2026-12-07",
-          "time": "11:05",
-          "action": "BUY",
-          "code": "000977",
-          "name": "浪潮信息",
-          "price": 48.8,
-          "shares": 400,
-          "amount": 19525.1952,
-          "commission": 5.0,
-          "transfer_fee": 0.1952,
-          "reason": "S2 入口1 科技龙头池 PE分位3.55%<30% 触发（2026-12-07 11:00 pending），现价48.80在区间[47.69,49.63]内，价格优先不等尾盘",
-          "group": "A",
-          "strategy": "",
-          "entry_point": "",
-          "sector": "",
-          "tier": ""
-        }
-      ],
-      "checked": true,
-      "pending_states": [
-        {
-          "code": "000977",
-          "name": "浪潮信息",
-          "action": "BUY",
-          "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
-          "shares_plan": 400,
-          "status": "executed",
-          "reason": ""
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 28000,
-          "status": "checked",
-          "reason": "[11:00] 按金额执行的单（计划金额 ¥28,000，无价格区间），于尾盘窗口按现价0.82执行"
-        }
-      ]
+      "trades": [],
+      "checked": false,
+      "pending_states": []
     },
     {
       "time_slot": "13:30",
-      "trades": [
-        {
-          "date": "2026-12-07",
-          "time": "14:14",
-          "action": "SELL",
-          "code": "688371",
-          "name": "菲沃泰",
-          "price": 19.61,
-          "shares": 800,
-          "amount": 15674.99912,
-          "stamp_tax": 7.844,
-          "commission": 5.0,
-          "transfer_fee": 0.15688000000000002,
-          "reason": "止损铁律触发：浮亏-9.7% ≤ -8%",
-          "group": "A",
-          "strategy": "S1",
-          "entry_point": "主线追涨",
-          "sector": "电子化学品Ⅱ",
-          "tier": "中军"
-        }
-      ],
-      "checked": true,
-      "pending_states": [
-        {
-          "code": "000977",
-          "name": "浪潮信息",
-          "action": "BUY",
-          "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
-          "shares_plan": 400,
-          "status": "already_done",
-          "reason": "已于 11:00 成交"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 28000,
-          "status": "checked",
-          "reason": "[13:30] 按金额执行的单（计划金额 ¥28,000，无价格区间），于尾盘窗口按现价0.81执行"
-        }
-      ]
+      "trades": [],
+      "checked": false,
+      "pending_states": []
     },
     {
       "time_slot": "14:45",
-      "trades": [
-        {
-          "date": "2026-12-07",
-          "time": "14:50",
-          "action": "BUY",
-          "code": "512480",
-          "name": "半导体ETF",
-          "nav": 0.8,
-          "shares": 35000,
-          "amount": 28005.88,
-          "fee": 5.88,
-          "commission": 5.6,
-          "transfer_fee": 0.28,
-          "fund_type": "行业ETF",
-          "is_etf": true,
-          "reason": "rebalance_F2_signal 尾盘硬执行：按金额 ¥28,000 尾盘执行（现价0.8）（v13 机械执行）"
-        }
-      ],
-      "checked": true,
-      "pending_states": [
-        {
-          "code": "000977",
-          "name": "浪潮信息",
-          "action": "BUY",
-          "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 3.553719% < 30% 触发 | 方向：AI算力 | 当前价 48.66 | S2 价格优先，任意时段可建仓",
-          "shares_plan": 400,
-          "status": "already_done",
-          "reason": "已于 11:00 成交"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥28,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 28000,
-          "status": "executed",
-          "reason": ""
-        }
-      ]
+      "trades": [],
+      "checked": false,
+      "pending_states": []
     }
   ],
   "briefs": {
