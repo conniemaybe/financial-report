@@ -203,7 +203,7 @@ tr.placeholder-row td { border-bottom: 1px dashed #1e293b80; color: transparent;
 
   <!-- 今日盘中决策实录（由 inject_intraday_to_site.py 动态填充）-->
   <div class="section decision-section">
-    <h2>📍 今日盘中决策实录 <span id="intradayDateLabel" style="font-size:12px;color:#64748b;font-weight:400;">2026-12-14（周一）</span></h2>
+    <h2>📍 今日盘中决策实录 <span id="intradayDateLabel" style="font-size:12px;color:#64748b;font-weight:400;">2026-12-16（周三）</span></h2>
     <div style="font-size:12px;color:#64748b;margin:-4px 0 8px;">注：10:00 / 11:00 / 13:30 时段仅判定价格条件是否满足，实际买入统一在 14:45 尾盘窗口执行（尾盘买入铁律）。「满足触发条件」≠已成交，以 14:45 结果和成交推送为准。</div>
     <div class="market-banner pending" id="intradayBanner">📊 加载中...</div>
     <div class="decision-timeline" id="decisionLog">
@@ -2833,114 +2833,41 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
-// === 今日盘中决策实录数据（2026-12-14，由 inject_intraday_to_site.py v6 生成）===
+// === 今日盘中决策实录数据（2026-12-16，由 inject_intraday_to_site.py v6 生成）===
 // v6 (2026-08-11): 完全从 portfolio.trades + pending_strategies 派生，废弃 decision_runs 作为数据源
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
-  "date": "2026-12-14",
-  "now": "10:19",
+  "date": "2026-12-16",
+  "now": "09:55",
   "slots": [
     {
       "time_slot": "10:00",
       "trades": [],
       "checked": true,
-      "pending_states": [
-        {
-          "code": "510300",
-          "name": "沪深300ETF",
-          "action": "BUY",
-          "trigger_conditions": "RB-F01 再平衡：F1 实际 36.4% 低于目标带下沿 40%（欠 3.6pct ≈ ¥16,723） | 本次补足批次 50% = ¥8,000 | 执行窗口：尾盘 14:30-14:50（§3.6 F1-F3 场内 ETF）",
-          "shares_plan": 8000,
-          "status": "checked",
-          "reason": "[10:00] 按金额执行的单（计划金额 ¥8,000，无价格区间），于尾盘窗口按现价4.08执行"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥19,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 19000,
-          "status": "checked",
-          "reason": "[10:00] 按金额执行的单（计划金额 ¥19,000，无价格区间），于尾盘窗口按现价0.8执行"
-        }
-      ]
+      "pending_states": []
     },
     {
       "time_slot": "11:00",
       "trades": [],
       "checked": false,
-      "pending_states": [
-        {
-          "code": "510300",
-          "name": "沪深300ETF",
-          "action": "BUY",
-          "trigger_conditions": "RB-F01 再平衡：F1 实际 36.4% 低于目标带下沿 40%（欠 3.6pct ≈ ¥16,723） | 本次补足批次 50% = ¥8,000 | 执行窗口：尾盘 14:30-14:50（§3.6 F1-F3 场内 ETF）",
-          "shares_plan": 8000,
-          "status": "pending",
-          "reason": "时段未到"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥19,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 19000,
-          "status": "pending",
-          "reason": "时段未到"
-        }
-      ]
+      "pending_states": []
     },
     {
       "time_slot": "13:30",
       "trades": [],
       "checked": false,
-      "pending_states": [
-        {
-          "code": "510300",
-          "name": "沪深300ETF",
-          "action": "BUY",
-          "trigger_conditions": "RB-F01 再平衡：F1 实际 36.4% 低于目标带下沿 40%（欠 3.6pct ≈ ¥16,723） | 本次补足批次 50% = ¥8,000 | 执行窗口：尾盘 14:30-14:50（§3.6 F1-F3 场内 ETF）",
-          "shares_plan": 8000,
-          "status": "pending",
-          "reason": "时段未到"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥19,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 19000,
-          "status": "pending",
-          "reason": "时段未到"
-        }
-      ]
+      "pending_states": []
     },
     {
       "time_slot": "14:45",
       "trades": [],
       "checked": false,
-      "pending_states": [
-        {
-          "code": "510300",
-          "name": "沪深300ETF",
-          "action": "BUY",
-          "trigger_conditions": "RB-F01 再平衡：F1 实际 36.4% 低于目标带下沿 40%（欠 3.6pct ≈ ¥16,723） | 本次补足批次 50% = ¥8,000 | 执行窗口：尾盘 14:30-14:50（§3.6 F1-F3 场内 ETF）",
-          "shares_plan": 8000,
-          "status": "pending",
-          "reason": "时段未到"
-        },
-        {
-          "code": "512480",
-          "name": "半导体ETF",
-          "action": "BUY",
-          "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥19,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
-          "shares_plan": 19000,
-          "status": "pending",
-          "reason": "时段未到"
-        }
-      ]
+      "pending_states": []
     }
   ],
   "briefs": {
