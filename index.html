@@ -2875,6 +2875,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-17，由 inject_intraday_to_site.py v6 生成）===
@@ -2882,7 +2885,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-17",
-  "now": "11:07",
+  "now": "13:35",
   "slots": [
     {
       "time_slot": "10:00",
@@ -2919,7 +2922,7 @@ const INTRADAY_DATA = {
     {
       "time_slot": "13:30",
       "trades": [],
-      "checked": false,
+      "checked": true,
       "pending_states": [
         {
           "code": "161017",
@@ -2927,8 +2930,8 @@ const INTRADAY_DATA = {
           "action": "SELL",
           "trigger_conditions": "浮盈≥+30% 强制减仓",
           "shares_plan": 106.89,
-          "status": "skipped",
-          "reason": "已跳过"
+          "status": "checked",
+          "reason": "未触发"
         }
       ]
     },
