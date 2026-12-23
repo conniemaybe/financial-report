@@ -2957,6 +2957,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-23，由 inject_intraday_to_site.py v6 生成）===
@@ -2964,7 +2967,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-23",
-  "now": "11:07",
+  "now": "13:34",
   "slots": [
     {
       "time_slot": "10:00",
@@ -2980,8 +2983,28 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "13:30",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-23",
+          "time": "13:32",
+          "action": "SELL",
+          "code": "300666",
+          "name": "江丰电子",
+          "price": 206.3,
+          "shares": 100,
+          "amount": 20614.4787,
+          "stamp_tax": 10.315,
+          "commission": 5.0,
+          "transfer_fee": 0.2063,
+          "reason": "止损铁律触发：浮亏-8.2% ≤ -8%",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        }
+      ],
+      "checked": true,
       "pending_states": []
     },
     {
