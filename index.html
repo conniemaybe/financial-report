@@ -2960,6 +2960,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-23，由 inject_intraday_to_site.py v6 生成）===
@@ -2967,7 +2970,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-23",
-  "now": "13:34",
+  "now": "14:50",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3009,8 +3012,28 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "14:45",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-23",
+          "time": "14:44",
+          "action": "SELL",
+          "code": "000977",
+          "name": "浪潮信息",
+          "price": 44.83,
+          "shares": 400,
+          "amount": 17917.85468,
+          "stamp_tax": 8.966,
+          "commission": 5.0,
+          "transfer_fee": 0.17932,
+          "reason": "止损铁律触发：浮亏-8.2% ≤ -8%",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        }
+      ],
+      "checked": true,
       "pending_states": []
     }
   ],
