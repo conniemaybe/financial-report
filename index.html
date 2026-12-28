@@ -3023,6 +3023,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-28，由 inject_intraday_to_site.py v6 生成）===
@@ -3030,7 +3033,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-28",
-  "now": "13:40",
+  "now": "14:52",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3136,8 +3139,25 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "14:45",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-28",
+          "time": "14:46",
+          "action": "BUY",
+          "code": "512480",
+          "name": "半导体ETF",
+          "nav": 0.72,
+          "shares": 19400,
+          "amount": 13973.14,
+          "fee": 5.14,
+          "commission": 5.0,
+          "transfer_fee": 0.14,
+          "fund_type": "行业ETF",
+          "is_etf": true,
+          "reason": "rebalance_F2_signal 尾盘硬执行：按金额 ¥14,000 尾盘执行（现价0.72）（v13 机械执行）"
+        }
+      ],
+      "checked": true,
       "pending_states": [
         {
           "code": "300666",
@@ -3145,8 +3165,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 206.48 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "未触发"
         },
         {
           "code": "000977",
@@ -3154,8 +3174,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.41% < 30% 触发 | 方向：AI算力 | 当前价 43.49 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "未触发"
         },
         {
           "code": "512480",
@@ -3163,8 +3183,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥14,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
           "shares_plan": 14000,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "executed",
+          "reason": ""
         }
       ]
     }
