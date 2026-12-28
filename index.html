@@ -3016,6 +3016,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-28，由 inject_intraday_to_site.py v6 生成）===
@@ -3023,7 +3026,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-28",
-  "now": "10:38",
+  "now": "11:05",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3062,7 +3065,7 @@ const INTRADAY_DATA = {
     {
       "time_slot": "11:00",
       "trades": [],
-      "checked": false,
+      "checked": true,
       "pending_states": [
         {
           "code": "300666",
@@ -3070,8 +3073,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 206.48 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[11:00] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价205.91在买入区间[188,363]内，满足触发条件"
         },
         {
           "code": "000977",
@@ -3079,8 +3082,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.41% < 30% 触发 | 方向：AI算力 | 当前价 43.49 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[11:00] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价43.33在买入区间[42.620200000000004,44.3598]内，满足触发条件"
         },
         {
           "code": "512480",
@@ -3088,8 +3091,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "F2 信号回补：半导体 confirmed 行业主线（5日 +15.8%，当日 +7.6%）→ 512480 半导体ETF | 首批探针 30% = ¥14,000 | 确认信号：次日 S1 生成器若仍产出该板块 BUY，视为趋势确认，加仓批次提至 50%",
           "shares_plan": 14000,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[11:00] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。按金额执行的单（计划金额 ¥14,000，无价格区间），于尾盘窗口按现价0.72执行"
         }
       ]
     },
