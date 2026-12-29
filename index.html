@@ -3043,6 +3043,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-29，由 inject_intraday_to_site.py v6 生成）===
@@ -3050,7 +3053,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-29",
-  "now": "13:43",
+  "now": "14:44",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3157,7 +3160,7 @@ const INTRADAY_DATA = {
     {
       "time_slot": "14:45",
       "trades": [],
-      "checked": false,
+      "checked": true,
       "pending_states": [
         {
           "code": "300666",
@@ -3165,8 +3168,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 205.38 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "未触发"
         },
         {
           "code": "000977",
@@ -3174,8 +3177,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.33% < 30% 触发 | 方向：AI算力 | 当前价 43.18 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "未触发"
         },
         {
           "code": "512480",
@@ -3183,8 +3186,8 @@ const INTRADAY_DATA = {
           "action": "SELL",
           "trigger_conditions": "纯趋势止损：行业ETF趋势双确认（5日-10.2% / 20日-17.1%）；止损分批上限触发（历史已止损4次>=3次，强制全清）",
           "shares_plan": 78100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "未触发"
         }
       ]
     }
