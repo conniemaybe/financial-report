@@ -3040,6 +3040,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-29，由 inject_intraday_to_site.py v6 生成）===
@@ -3047,7 +3050,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-29",
-  "now": "11:06",
+  "now": "13:43",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3071,6 +3074,15 @@ const INTRADAY_DATA = {
           "shares_plan": 500,
           "status": "checked",
           "reason": "[10:00] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价43.55在买入区间[42.3164,44.0436]内，满足触发条件"
+        },
+        {
+          "code": "512480",
+          "name": "半导体ETF",
+          "action": "SELL",
+          "trigger_conditions": "纯趋势止损：行业ETF趋势双确认（5日-10.2% / 20日-17.1%）；止损分批上限触发（历史已止损4次>=3次，强制全清）",
+          "shares_plan": 78100,
+          "status": "checked",
+          "reason": "未触发"
         }
       ]
     },
@@ -3096,13 +3108,22 @@ const INTRADAY_DATA = {
           "shares_plan": 500,
           "status": "checked",
           "reason": "[11:00] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价44.47高于买入区间上沿44.0436，差1.0%，未触发（等回调）"
+        },
+        {
+          "code": "512480",
+          "name": "半导体ETF",
+          "action": "SELL",
+          "trigger_conditions": "纯趋势止损：行业ETF趋势双确认（5日-10.2% / 20日-17.1%）；止损分批上限触发（历史已止损4次>=3次，强制全清）",
+          "shares_plan": 78100,
+          "status": "checked",
+          "reason": "未触发"
         }
       ]
     },
     {
       "time_slot": "13:30",
       "trades": [],
-      "checked": false,
+      "checked": true,
       "pending_states": [
         {
           "code": "300666",
@@ -3110,8 +3131,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 205.38 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[13:30] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价205.3在买入区间[188,363]内，满足触发条件"
         },
         {
           "code": "000977",
@@ -3119,8 +3140,17 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.33% < 30% 触发 | 方向：AI算力 | 当前价 43.18 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "checked",
+          "reason": "[13:30] BUY 被冷却期拦截：冷却期L1生效中（2026-12-23触发，至2026-12-30）：L1b: 3个交易日内2只持仓止损(江丰电子、浪潮信息)。现价44.4高于买入区间上沿44.0436，差0.8%，未触发（等回调）"
+        },
+        {
+          "code": "512480",
+          "name": "半导体ETF",
+          "action": "SELL",
+          "trigger_conditions": "纯趋势止损：行业ETF趋势双确认（5日-10.2% / 20日-17.1%）；止损分批上限触发（历史已止损4次>=3次，强制全清）",
+          "shares_plan": 78100,
+          "status": "checked",
+          "reason": "未触发"
         }
       ]
     },
@@ -3144,6 +3174,15 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.33% < 30% 触发 | 方向：AI算力 | 当前价 43.18 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
+          "status": "pending",
+          "reason": "时段未到"
+        },
+        {
+          "code": "512480",
+          "name": "半导体ETF",
+          "action": "SELL",
+          "trigger_conditions": "纯趋势止损：行业ETF趋势双确认（5日-10.2% / 20日-17.1%）；止损分批上限触发（历史已止损4次>=3次，强制全清）",
+          "shares_plan": 78100,
           "status": "pending",
           "reason": "时段未到"
         }
