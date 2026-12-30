@@ -3064,6 +3064,9 @@ renderReports();
 
 
 
+
+
+
 <!-- === 今日盘中决策实录数据（v6，由 inject_intraday_to_site.py 生成）=== -->
 <script>
 // === 今日盘中决策实录数据（2026-12-30，由 inject_intraday_to_site.py v6 生成）===
@@ -3071,7 +3074,7 @@ renderReports();
 // 设计：LLM 不参与内容生成，所有展示由 workflow 自动派生
 const INTRADAY_DATA = {
   "date": "2026-12-30",
-  "now": "11:08",
+  "now": "13:36",
   "slots": [
     {
       "time_slot": "10:00",
@@ -3159,8 +3162,45 @@ const INTRADAY_DATA = {
     },
     {
       "time_slot": "13:30",
-      "trades": [],
-      "checked": false,
+      "trades": [
+        {
+          "date": "2026-12-30",
+          "time": "13:32",
+          "action": "BUY",
+          "code": "300666",
+          "name": "江丰电子",
+          "price": 211.0,
+          "shares": 100,
+          "amount": 21105.211,
+          "commission": 5.0,
+          "transfer_fee": 0.21100000000000002,
+          "reason": "S2 入口2 紫苏叶三层判定全绿，13:30 现价在买入区间内，L1冷却期今日到期，价格优先任意时段建仓",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        },
+        {
+          "date": "2026-12-30",
+          "time": "13:32",
+          "action": "BUY",
+          "code": "000977",
+          "name": "浪潮信息",
+          "price": 45.16,
+          "shares": 500,
+          "amount": 22585.2258,
+          "commission": 5.0,
+          "transfer_fee": 0.22580000000000003,
+          "reason": "S2 入口1 科技龙头池 PE分位0.74%<30%，13:30 现价在买入区间内，L1冷却期今日到期，价格优先任意时段建仓",
+          "group": "A",
+          "strategy": "",
+          "entry_point": "",
+          "sector": "",
+          "tier": ""
+        }
+      ],
+      "checked": true,
       "pending_states": [
         {
           "code": "300666",
@@ -3168,8 +3208,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 205.56 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "executed",
+          "reason": ""
         },
         {
           "code": "000977",
@@ -3177,8 +3217,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.74% < 30% 触发 | 方向：AI算力 | 当前价 44.45 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "executed",
+          "reason": ""
         },
         {
           "code": "512480",
@@ -3202,8 +3242,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口2 紫苏叶三层判定全绿 | 当前价 205.56 在区间 [188-363] | 市场层 ENTRY_CONFIRMED + 利空层 BLACKLIST_CLEAR | S2 价格优先，任意时段可建仓（不等尾盘）",
           "shares_plan": 100,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "already_done",
+          "reason": "已于 13:30 成交"
         },
         {
           "code": "000977",
@@ -3211,8 +3251,8 @@ const INTRADAY_DATA = {
           "action": "BUY",
           "trigger_conditions": "S2 入口1 科技龙头池 PE 分位 0.74% < 30% 触发 | 方向：AI算力 | 当前价 44.45 | S2 价格优先，任意时段可建仓",
           "shares_plan": 500,
-          "status": "pending",
-          "reason": "时段未到"
+          "status": "already_done",
+          "reason": "已于 13:30 成交"
         },
         {
           "code": "512480",
