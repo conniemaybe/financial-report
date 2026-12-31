@@ -90,7 +90,9 @@ try_push() {
     local desc="$1"; shift
     echo "🔄 $desc ..."
     # $FORCE_LEASE_ARG 不加引号：空值时展开为零个参数，有值时作为独立参数传入
-    if timeout $PUSH_TIMEOUT git "${AUTH_HEADER_ARGS[@]}" -c http.proxy= -c https.proxy= "$@" $FORCE_LEASE_ARG push origin main 2>&1; then
+    # ⚠️ 位置必须在 push 子命令之后（2026-12-31 修复）：--force-with-lease 是 push 的选项，
+    #    放在 push 之前会被 git 当全局选项报 "unknown option" → git 通道必败 → 永远降级 API 通道
+    if timeout $PUSH_TIMEOUT git "${AUTH_HEADER_ARGS[@]}" -c http.proxy= -c https.proxy= "$@" push $FORCE_LEASE_ARG origin main 2>&1; then
         return 0
     fi
     return 1
